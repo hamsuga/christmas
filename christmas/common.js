@@ -5,8 +5,24 @@
 /**
  *  Lekérjük a tableselectort, és regisztrálunk egy change eseménykezelőt!
  */
+const div = document.getElementById("tableselector")
+div.addEventListener("change",valtoztat)
 
-
+function valtoztat(i) {
+    const js = document.getElementById("jssection")
+    const html = document.getElementById("htmlsection")
+    const target = i.target
+    if(target.checked == true) {
+        if (target.value== "htmlsection") {
+            js.classList.add("hide")
+            html.classList.remove("hide")
+        }
+        else {
+            js.classList.remove("hide")
+            html.classList.add("hide")
+        }
+    }
+}
 
 /**
  * Ez a függvény a javascript legvégén fut le, amikor már minden elem betöltött.
@@ -19,7 +35,16 @@
  * @returns {void}
  */
 function initCheckbox(checkboxElem){
-
+    changeCheckboxValue(checkboxElem)
+    checkboxElem.addEventListener('change',function(e){
+       
+        /**
+     * @type {HTMLInputElement}
+     */
+    const checkbox = e.target
+ 
+    changeCheckboxValue(checkbox)
+})
 }
 
 /**
@@ -35,7 +60,17 @@ function initCheckbox(checkboxElem){
  * @returns {void}
  */
 function changeCheckboxValue(checkbox){
-
+    const form = checkbox.parentElement.parentElement
+    const mano2 = form.querySelector("#mano2")
+    const muszak2 = form.querySelector("#muszak2")
+    if (checkbox.checked == true) {
+        mano2.value.disabled = false 
+        muszak2.value.disabled = false
+    }
+    else {
+        mano2.value.disabled = true
+        muszak2.value.disabled = true
+    }
 }
 
 /**
