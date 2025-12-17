@@ -1,1 +1,128 @@
-const e=document.createElement("div");e.id="jssection",document.body.appendChild(e);const t=document.createElement("table");e.appendChild(t),e.classList.add("hide");const n=document.createElement("thead");t.appendChild(n);const a=document.createElement("tr");n.appendChild(a);const o=["Osztály","Manó","Műszak"];for(const e of o){const t=document.createElement("th");t.innerText=e,a.appendChild(t)}const l=[{what:"Logisztika",who1:"Kovács Máté",shift1:"Délelöttös",who2:"Kovács József",shift2:"Délutános"},{what:"Könyvelés",who1:"Szabó Anna",shift1:"Éjszakai"},{what:"Játékfejlesztés",who1:"Varga Péter",shift1:"Délutános",who2:"Nagy Eszter",shift2:"Éjszakai"}];initSelect(l);const d=document.createElement("tbody");function renderTbody(e){const t=document.getElementById("jstbody");t.innerHTML="";for(const n of e){const e=document.createElement("tr");t.appendChild(e);const a=document.createElement("td");a.innerText=n.what,e.appendChild(a);const o=document.createElement("td");o.innerText=n.who1,e.appendChild(o);const l=document.createElement("td");if(l.innerText=n.shift1,e.appendChild(l),n.who2&&n.shift2){a.rowSpan=2;const e=document.createElement("tr");t.appendChild(e);const o=document.createElement("td");o.innerText=n.who2,e.appendChild(o);const l=document.createElement("td");l.innerText=n.shift2,e.appendChild(l)}}}d.id="jstbody",t.appendChild(d),renderTbody(l);const c=undefined,i=s([{id:"osztaly",label:"Osztály",name:"osztaly"},{id:"mano1",label:"Manó 1",name:"mano1"},{id:"muszak1",label:"Manó 1 műszak",name:"muszak1",type:"select",optionList:[{value:"1",label:"Délelöttös"},{value:"2",label:"Délutános"},{value:"3",label:"Éjszakai"}]},{id:"masodikmano",label:"Két manót veszek fel",name:"masodikmano",type:"checkbox"},{id:"mano2",label:"Manó 2",name:"mano2"},{id:"muszak2",label:"Manó 2 műszak",name:"muszak2",type:"select",optionList:[{value:"1",label:"Délelöttös"},{value:"2",label:"Délutános"},{value:"3",label:"Éjszakai"}]}]);function s(e){const t=document.createElement("form");t.id="jsform";for(const n of e)m(n,t);const n=document.createElement("button");return n.innerText="Hozzaadas",t.appendChild(n),t}function m(e,t){const n=document.createElement("div");if(t.appendChild(n),e.type&&"select"!=e.type){if("checkbox"==e.type){const t=document.createElement("input");t.id=e.id,t.name=e.name,t.type="checkbox",n.appendChild(t);const a=document.createElement("label");a.innerText=e.label,a.htmlFor=e.id,n.appendChild(a)}}else{const t=document.createElement("label");if(t.innerText=e.label,t.htmlFor=e.id,n.appendChild(t),n.appendChild(document.createElement("br")),e.type){if("select"===e.type){const t=document.createElement("select");t.id=e.id,n.appendChild(t);const a=document.createElement("option");a.innerText="Válassz műszakot!",a.value="",t.appendChild(a);for(const n of e.optionList){const e=document.createElement("option");e.innerText=n.label,e.value=n.value,t.appendChild(e)}}}else{const t=document.createElement("input");t.id=e.id,t.name=e.name,n.appendChild(t),n.appendChild(document.createElement("br"))}}const a=document.createElement("span");a.classList.add("error"),n.appendChild(a)}function r(e){let t=!0;if(""==e.value){const n=undefined;e.parentElement.querySelector(".error").innerText="Kötelező elem!",t=!1}return t}i.id="jsform",e.appendChild(i),i.addEventListener("submit",function(e){e.preventDefault();const t=e.target,n=t.querySelector("#osztaly"),a=t.querySelector("#mano1"),o=t.querySelector("#muszak1"),d=t.querySelector("#mano2"),c=t.querySelector("#muszak2"),i=t.querySelector("#masodikmano"),s=n.value,m=a.value,u=o.value,h=d.value,f=c.value;p(t);const E=undefined;if(r(n)&r(a)&r(o)){const e={};e.what=s,e.who1=m,e.shift1=mapMuszak(u),i.checked&&(e.who2=h,e.shift2=mapMuszak(f)),createNewElement(e,t,l)}});const u=undefined;function p(e){const t=e.querySelectorAll(".error");for(const e of t)e.innerText=""}document.getElementById("htmlform").addEventListener("submit",function(e){e.preventDefault();const t=e.target,n=t.querySelector("#manochooser"),a=t.querySelector("#manotev1"),o=t.querySelector("#manotev2");p(t);const l=undefined;if(r(n)&r(a)){const e=document.getElementById("htmltbody"),l=document.createElement("tr");e.appendChild(l);const d=document.createElement("td");d.innerText=n.value,l.appendChild(d);const c=document.createElement("td");if(c.innerText=a.value,l.appendChild(c),o.value){const e=document.createElement("td");e.innerText=o.value,l.appendChild(e)}else c.colSpan=2;t.reset()}}),initCheckbox(document.getElementById("jsform").querySelector("#masodikmano"));
+/**
+ * @typedef {{mi:string,ki:string,mikor:string,ki1?:string,mikor1?:string}[]}
+ */
+const arr = [
+    {
+        mi:"Logisztika",
+        ki:"Kovács Máté",
+        mikor:"Délelöttös",
+        ki1:"Kovács József",
+        mikor1:"Délutános"
+    },
+    {
+        mi:"Könyvelés",
+        ki:"Szabó Anna",
+        mikor:"Éjszakai"
+    },
+    {
+        mi:"Játékfejlesztés",
+        ki:"Varga Péter",
+        mikor:"Délutános",
+        ki1:"Nagy Eszter",
+        mikor1:"Éjszakai"
+    }
+];
+/**
+ * @type {{id:string,label:string}[]}
+ */
+const tomb3000 = [
+    { 
+        id: "osztaly",
+        label: "Osztály"
+    },
+    {
+        id: "mano1",
+        label: "Manó 1"
+    },
+    { 
+        id: "muszak1",
+        label: "Manó 1 műszak"
+    },
+    { 
+        id: "masodikmano",
+        label: "Két manót veszek fel",
+    },
+    { 
+        id: "mano2",
+        label: "Manó 2"
+    },
+    { 
+        id: "muszak2",
+        label: "Manó 2 műszak"
+    }
+]
+//tabla
+const div1 = document.createElement("div");
+div1.id = "jssection";
+document.body.appendChild(div1);
+
+const table = document.createElement("table");
+div1.appendChild(table);
+div1.classList.add("hide");
+
+const thead = document.createElement("thead");
+table.appendChild(thead);
+
+const tr = document.createElement("tr");
+thead.appendChild(tr);
+
+const theadtext =["Osztály","Manó","Műszak"]
+for (let a of theadtext) {
+    const th = document.createElement("th");
+    th.innerText = a;
+    tr.appendChild(th);
+} 
+   
+
+const tbody = document.createElement("tbody");
+tbody.id = "jstbody";
+table.appendChild(tbody);
+
+for (const a of arr) {
+    const tr1 = document.createElement("tr")
+    tbody.appendChild(tr1)
+    
+    const td = document.createElement("td")
+    td.innerText=a.mi;
+    tr1.appendChild(td)
+    
+    const td1 = document.createElement("td")
+    td1.innerText=a.ki;
+    tr1.appendChild(td1)
+    
+    const td2 = document.createElement("td")
+    td2.innerText=a.mikor;
+    tr1.appendChild(td2)
+
+}
+
+//form
+const form = document.createElement("form");
+form.id = "jsform";
+div1.appendChild(form);
+
+/**
+ * 
+ * @param {HTMLFormElement} form 
+ * @param {string} id 
+ * @param {string} labelContent 
+ */
+function createFormElement(form,id,labelContent) {
+    const div2 = document.createElement("div");
+    form.appendChild(div2)
+
+    const span = document.createElement("span")
+    span.classList.add("error")
+    div2.appendChild(span)
+
+    const label = document.createElement("label")
+    div2.appendChild(label)
+    label.htmlFor = id
+    label.innerText = labelContent
+
+    const input = document.createElement("input")
+    div2.appendChild(input)
+    input.id = id
+    input.name = id
+}
+
