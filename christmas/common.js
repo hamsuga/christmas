@@ -104,6 +104,14 @@ function initSelect(arr) {
     const select = getSelectElement();
     select.innerHTML = '';
     createoption(select, "Válassz Manót!"); // ez a függvény még nincs implementálva, görgess lejjebb
+    for(const a of arr)
+        {
+            createoption(select,a.ki,a.ki)
+            if(a.ki1 != undefined)
+            {
+                createoption(select,a.ki1,a.ki1)
+            }
+        }
 }
 
 /**
@@ -115,7 +123,10 @@ function initSelect(arr) {
  * @returns {void}
  */
 function createoption(selectElement, label, value = "") {
-
+    const option = document.createElement('option')
+    selectElement.appendChild(option)
+    option.innerText = label
+    option.value = value
 }
 
 /**
@@ -138,13 +149,21 @@ function createoption(selectElement, label, value = "") {
  * @returns {void}
  */
 function createNewElement(obj, form, array) {
+    const select = getSelectElement()
+    if(obj.ki){
+        createoption(select,obj.ki,obj.ki)
+    }
 
+    if(obj.ki1)
+    {
+        createoption(select,obj.ki1,obj.ki1)
+    }
     // ez egy ismerős rész, ehhez nem kell nyúlni
     array.push(obj);
     renderTbody(array);
     form.reset();
     // ismerős rész vége
-
+    changeCheckboxValue(document.querySelector("#jsform").querySelector("#masodikmano"))
 }
 
 /**
